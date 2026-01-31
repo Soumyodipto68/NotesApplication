@@ -4,10 +4,16 @@ import { useState } from 'react';
 const App = () => {
   const [title, setTitle] = useState("")
   const [details, setDetails] = useState("")
-  const [task, setTask] = useState("")
+  const [task, setTask] = useState([])
 
   const submitHandeler = (e)=>{
     e.preventDefault()
+
+    const copyTask = [...task]
+    copyTask.push({title, details})
+    setTask(copyTask)
+    console.log(copyTask);
+    
     console.log("Form Submitted");
     setTitle("")
     setDetails("")
@@ -45,8 +51,18 @@ const App = () => {
       <div className='ml-45'>
         <h1 className='text-4xl font-semibold mb-4'>Your Notes</h1>
         <div className='gap-5 flex flex-col md:flex-row md:flex-wrap'>          
-          <div className='h-42 w-62 bg-amber-200'></div>
-          <div className='h-42 w-62 bg-amber-200'></div>
+         { task.map(function(elem,idx){
+            return <div key={idx} className='h-42 w-62 bg-amber-300 rounded-lg p-3 text-black'>
+              <h3 className='text-3xl text-black leading-snug font-semibold p-2'>{elem.title}</h3>
+              <p className='text-wrap leading-8 p-2'>
+                          {(() => {
+                               const words = elem.details.split(" ");
+                                return words.slice(0, 10).join(" ") + (words.length > 10 ? "..." : "");
+                          })()}
+              </p>
+
+            </div>
+         })} 
         </div>
       </div>
 
