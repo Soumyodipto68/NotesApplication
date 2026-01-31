@@ -53,8 +53,11 @@ const App = () => {
         <div className='gap-5 flex flex-col md:flex-row md:flex-wrap'>          
          { task.map(function(elem,idx){
             return <div key={idx} className='h-42 w-62 bg-amber-300 rounded-lg p-3 text-black'>
-              <h3 className='text-3xl text-black leading-snug font-semibold p-2'>{elem.title}</h3>
-              <p className='text-wrap leading-8 p-2'>
+              <h3 className='text-3xl text-black leading-snug font-semibold gap-2'>{(() => {
+                               const words = elem.title.split(" ");
+                                return words.slice(0,2).join(" ") + (words.length > 2 ? "..." : "");
+                          })()}</h3>
+              <p className='text-wrap leading-8 gap-2'>
                           {(() => {
                                const words = elem.details.split(" ");
                                 return words.slice(0, 10).join(" ") + (words.length > 10 ? "..." : "");
