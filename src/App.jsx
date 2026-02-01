@@ -1,5 +1,6 @@
 import React from 'react'
 import { useState } from 'react';
+import { X } from 'lucide-react';
 
 const App = () => {
   const [title, setTitle] = useState("")
@@ -19,6 +20,11 @@ const App = () => {
     setDetails("")
   }
  
+  const deleteNotes = (idx)=>{
+    const copyTask = [...task]
+    copyTask.splice(idx, 1)
+    setTask(copyTask)
+  }
  
   return (
     <div className='w-full min-h-screen bg-black text-white'>
@@ -50,9 +56,13 @@ const App = () => {
 
       <div className='ml-45'>
         <h1 className='text-4xl font-semibold mb-4'>Your Notes</h1>
-        <div className='gap-5 flex flex-col md:flex-row md:flex-wrap'>          
+        <div className='gap-5 flex flex-col md:flex-row md:flex-wrap relative'>          
          { task.map(function(elem,idx){
-            return <div key={idx} className='h-42 w-62 bg-amber-300 rounded-lg p-3 text-black'>
+            return <div key={idx} className=' relative h-42 w-62 bg-amber-300 rounded-lg p-3 text-black'>
+               <button className="absolute top-2 right-2 z-10 cursor-pointer" 
+               onClick={()=>{deleteNotes(idx)}}>
+                        <X size={24} className="text-black" />
+               </button>
               <h3 className='text-3xl text-black leading-snug font-semibold gap-2'>{(() => {
                                const words = elem.title.split(" ");
                                 return words.slice(0,2).join(" ") + (words.length > 2 ? "..." : "");
@@ -68,7 +78,6 @@ const App = () => {
          })} 
         </div>
       </div>
-
     </div>
   )
 }
